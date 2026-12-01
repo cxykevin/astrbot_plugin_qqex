@@ -1,0 +1,62 @@
+{
+  "enable_welcome": {
+    "type": "bool",
+    "description": "启用入群欢迎",
+    "hint": "新成员入群时向 LLM 注入一条欢迎指令，由模型生成欢迎语后发回群聊。需要 QQ 官方机器人（配合 astrbot_plugin_qqoffice_expand）或 OneBot 实现（aiocqhttp）的群成员增加事件。",
+    "default": false
+  },
+  "welcome_template": {
+    "type": "text",
+    "description": "欢迎语指令模板",
+    "hint": "注入给模型的用户消息。可用变量：{nickname} 新成员昵称、{user_id} 新成员 ID、{group_id} 群 ID、{bot_name} 机器人名称、{date}、{time}、{datetime}。",
+    "default": "{nickname} 刚刚加入了群聊。请以群友的身份自然地问候新成员，并结合本群的主题做一句简短介绍；不要提及你是机器人或 AI。"
+  },
+  "welcome_group_whitelist": {
+    "type": "list",
+    "description": "欢迎语生效群白名单",
+    "hint": "填写群号或群 openid，一行一个。留空表示所有群生效。",
+    "default": []
+  },
+  "welcome_cooldown_seconds": {
+    "type": "int",
+    "description": "同群欢迎冷却（秒）",
+    "hint": "同一群在冷却时间内最多欢迎一次，用于抵御批量拉人刷屏。0 表示不限制；同一成员的重复事件始终会被去重。",
+    "default": 0
+  },
+  "welcome_max_chars": {
+    "type": "int",
+    "description": "欢迎指令最大长度",
+    "hint": "渲染后的指令超过该长度会被截断，避免超长模板占用上下文。",
+    "default": 1000
+  },
+  "welcome_fallback_timeout": {
+    "type": "int",
+    "description": "欢迎语兜底超时（秒）",
+    "hint": "仅对 QQ 官方机器人生效：超过该时间仍未产出模型回复时，直接发送模板原文。0 表示关闭兜底（QQ 官方主动消息有配额限制，建议保持 0）。",
+    "default": 0
+  },
+  "enable_group_file": {
+    "type": "bool",
+    "description": "启用群文件转链接",
+    "hint": "把群文件消息转换成「文件名 + 下载链接」文本，使模型可以直接读取链接内容。QQ 官方机器人无法获取群文件，仅在 OneBot 实现下有效。",
+    "default": false
+  },
+  "group_file_template": {
+    "type": "text",
+    "description": "群文件文本模板",
+    "hint": "可用变量：{name} 文件名、{url} 下载链接、{size} 文件大小。",
+    "default": "[群文件] {name}\n下载链接：{url}"
+  },
+  "group_file_max_size_mb": {
+    "type": "int",
+    "description": "群文件大小上限（MB）",
+    "hint": "超过该大小的上传文件不生成链接，避免模型误读超大文件。0 表示不限制。仅对上传通知生效（消息中的文件对象不携带大小）。",
+    "default": 0
+  },
+  "group_file_keep_component": {
+    "type": "bool",
+    "description": "保留原始文件消息",
+    "hint": "开启后消息中的文件对象保持原样，仅追加链接文本；关闭时文件对象会被替换为链接文本，避免模型收到无法读取的本地路径。",
+    "default": false
+  }
+}

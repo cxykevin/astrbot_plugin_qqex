@@ -1,0 +1,11 @@
+name: astrbot_plugin_qqex
+display_name: QQ 扩展增强
+desc: 为 QQ 官方机器人与 OneBot 实现补齐两项能力：新成员入群时由 LLM 生成欢迎语，以及把群文件转换成标准下载链接供模型读取。
+short_desc: 入群欢迎 + 群文件转链接
+version: 1.0.0
+author: Alkaid0
+repo: https://github.com/cxykevin/astrbot_plugin_qqex
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - qq_official_webhook
